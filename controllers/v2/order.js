@@ -247,7 +247,7 @@ exports.remove = async (req, res, next) => {
   try {
     await req.app.locals.db
       .request()
-      .input("orderId", sql.Char.req.params.id)
+      .input("orderId", sql.Char, req.params.id)
       .query(`DELETE FROM Orders WHERE orderId = @orderId`);
 
     res.status(200).send({ message: "Order Succesfully Delete" });
